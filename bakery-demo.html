@@ -60,16 +60,21 @@
     }
   </style>
 </head>
-<body class="bg-brand-bgOffWhite text-brand-charcoal min-h-screen flex flex-col justify-between selection:bg-brand-orangeSoft selection:text-brand-orange relative">
+<body id="top" class="bg-brand-bgOffWhite text-brand-charcoal min-h-screen flex flex-col justify-between selection:bg-brand-orangeSoft selection:text-brand-orange relative">
 
   <!-- ======================== TOP BAR / NAVIGATION ======================== -->
   <header class="sticky top-0 z-50 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-brand-borderLight transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex justify-between items-center w-full gap-3">
       
-      <!-- Brand Logo Anchor with Absolute Deployment URL -->
+      <!-- Brand Logo Anchor (Scrolls smoothly to top of Bakery Demo) -->
       <div class="flex items-center gap-3">
-        <a href="index.html" class="flex items-center group shrink-0" aria-label="Return to ScaleF&B Portfolio">
-          <img src="https://scale-fnb-website-qz6791bcx-sanasayed-stack.vercel.app/logo.png" alt="ScaleF&B Logo" class="h-9 md:h-10 w-auto mix-blend-multiply">
+        <a href="#top" id="demo-logo-link" class="flex items-center group shrink-0" aria-label="Scroll to top of Bakery Demo">
+          <img
+            src="logo.png"
+            onerror="this.onerror=null; this.src='https://scale-fnb-website.vercel.app/logo.png';"
+            alt="ScaleF&B Logo"
+            class="h-9 md:h-10 w-auto mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
+          >
         </a>
         <span class="hidden sm:inline-block w-px h-5 bg-brand-borderLight"></span>
         <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase bg-brand-orangeSoft text-brand-orange border border-brand-orange/20">
@@ -78,9 +83,9 @@
         </span>
       </div>
 
-      <!-- Compact Return Anchor -->
+      <!-- Compact Return Anchor (Returns to ScaleF&B Main Homepage) -->
       <a 
-        href="bakery-demo.html" 
+        href="index.html" 
         class="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-brand-charcoal hover:text-brand-orange bg-white hover:bg-brand-orangeSoft px-3 py-1.5 md:px-4 md:py-2 rounded-lg border border-brand-borderLight hover:border-brand-orange/30 transition-all shadow-sm shrink-0"
       >
         <span>&larr;</span>
@@ -533,6 +538,13 @@
   <!-- ======================== JAVASCRIPT STATE ENGINE & SCROLL LOGIC ======================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // Smooth scroll to top of Bakery Demo when header logo is clicked
+      const demoLogoLink = document.getElementById('demo-logo-link');
+      demoLogoLink?.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
       // Order State
       const orderState = {
         size: '6-Inch Round',
